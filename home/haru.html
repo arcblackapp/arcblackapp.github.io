@@ -4,310 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f4f0" />
-    <meta
-      name="description"
-      content="감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 기록하는 iPhone 앱 Haru."
-    />
-    <title>Haru | 아크블랙 앱</title>
+    <meta id="meta-description" name="description" content="감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 기록하는 iPhone 앱 Haru." />
+    <title id="page-title">Haru | 아크블랙 앱</title>
     <style>
-      :root {
-        color-scheme: light dark;
-        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-        font-synthesis: none;
-        --background: #f4f4f0;
-        --surface: #ffffff;
-        --foreground: #18181b;
-        --muted: #5f5f68;
-        --border: #d8d8d2;
-        --accent: #202024;
-        --button-text: #ffffff;
-        --soft: #f3d6ca;
-        --shadow: rgb(24 24 27 / 8%);
-        --focus: #71717a;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --background: #18181b;
-          --surface: #27272a;
-          --foreground: #fafafa;
-          --muted: #d4d4d8;
-          --border: #52525b;
-          --accent: #f4f4f5;
-          --button-text: #18181b;
-          --soft: #6f5148;
-          --shadow: rgb(0 0 0 / 22%);
-          --focus: #a1a1aa;
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        background: var(--background);
-      }
-
-      body {
-        min-width: 320px;
-        margin: 0;
-        color: var(--foreground);
-        background: var(--background);
-        font-size: 16px;
-        line-height: 1.75;
-        word-break: keep-all;
-        overflow-wrap: anywhere;
-      }
-
-      .shell {
-        width: min(900px, calc(100% - 40px));
-        margin: 0 auto;
-        padding: 28px 0 48px;
-      }
-
-      .back {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 750;
-        text-decoration: none;
-      }
-
-      .hero {
-        position: relative;
-        overflow: hidden;
-        margin-top: 18px;
-        padding: clamp(30px, 7vw, 68px);
-        border: 1px solid var(--border);
-        border-radius: 30px;
-        background: var(--surface);
-        box-shadow: 0 18px 50px var(--shadow);
-      }
-
-      .hero::after {
-        position: absolute;
-        top: -130px;
-        right: -100px;
-        width: 360px;
-        height: 360px;
-        border-radius: 50%;
-        background: var(--soft);
-        content: "";
-        opacity: 0.65;
-      }
-
-      .hero-content {
-        position: relative;
-        z-index: 1;
-      }
-
-      .app-icon {
-        width: 94px;
-        height: 94px;
-        border-radius: 23px;
-        object-fit: cover;
-        box-shadow: 0 12px 28px var(--shadow);
-      }
-
-      .eyebrow {
-        margin: 26px 0 8px;
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(3rem, 10vw, 6.5rem);
-        line-height: 0.95;
-        letter-spacing: -0.07em;
-      }
-
-      .tagline {
-        max-width: 620px;
-        margin: 24px 0 0;
-        color: var(--muted);
-        font-size: clamp(1.05rem, 3vw, 1.35rem);
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 30px;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 46px;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 17px;
-        border: 1px solid transparent;
-        border-radius: 12px;
-        background: var(--accent);
-        color: var(--button-text);
-        font-size: 0.92rem;
-        font-weight: 750;
-        text-decoration: none;
-      }
-
-      .button.secondary {
-        border-color: var(--border);
-        background: transparent;
-        color: var(--foreground);
-      }
-
-      .content {
-        padding: clamp(38px, 7vw, 68px) clamp(4px, 4vw, 34px) 0;
-      }
-
-      .lead {
-        margin: 0 0 48px;
-        font-size: clamp(1.16rem, 3vw, 1.4rem);
-        line-height: 1.7;
-      }
-
-      h2 {
-        margin: 0 0 18px;
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        letter-spacing: -0.04em;
-      }
-
-      .features {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .features li {
-        padding: 22px;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: var(--surface);
-      }
-
-      .features strong {
-        display: block;
-        margin-bottom: 5px;
-      }
-
-      .features span {
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .closing {
-        margin: 48px 0 0;
-        padding-top: 34px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-      }
-
-      footer {
-        display: flex;
-        gap: 18px;
-        justify-content: space-between;
-        margin-top: 58px;
-        padding-top: 24px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      footer p {
-        margin: 0;
-      }
-
-      footer a {
-        color: var(--foreground);
-        font-weight: 700;
-      }
-
-      a:focus-visible {
-        border-radius: 8px;
-        outline: 3px solid var(--focus);
-        outline-offset: 3px;
-      }
-
-      @media (max-width: 640px) {
-        .shell {
-          width: min(100% - 24px, 900px);
-        }
-
-        .hero {
-          border-radius: 22px;
-        }
-
-        .features {
-          grid-template-columns: 1fr;
-        }
-
-        footer {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 8px;
-        }
-      }
+      :root { color-scheme:light dark; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif; font-synthesis:none; --background:#f4f4f0; --surface:#fff; --foreground:#18181b; --muted:#5f5f68; --border:#d8d8d2; --accent:#202024; --button-text:#fff; --soft:#f3d6ca; --shadow:rgb(24 24 27 / 8%); --focus:#71717a; }
+      @media (prefers-color-scheme:dark) { :root { --background:#18181b; --surface:#27272a; --foreground:#fafafa; --muted:#d4d4d8; --border:#52525b; --accent:#f4f4f5; --button-text:#18181b; --soft:#6f5148; --shadow:rgb(0 0 0 / 22%); --focus:#a1a1aa; } }
+      * { box-sizing:border-box; } html { background:var(--background); } body { min-width:320px; margin:0; color:var(--foreground); background:var(--background); font-size:16px; line-height:1.75; word-break:keep-all; overflow-wrap:anywhere; }
+      .shell { width:min(900px,calc(100% - 40px)); margin:0 auto; padding:28px 0 48px; } .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; } .back { display:inline-flex; min-height:44px; align-items:center; color:var(--muted); font-size:.9rem; font-weight:750; text-decoration:none; } .language { min-height:44px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; color:var(--foreground); background:var(--surface); font:inherit; }
+      .hero { position:relative; overflow:hidden; margin-top:18px; padding:clamp(30px,7vw,68px); border:1px solid var(--border); border-radius:30px; background:var(--surface); box-shadow:0 18px 50px var(--shadow); } .hero::after { position:absolute; top:-130px; right:-100px; width:360px; height:360px; border-radius:50%; background:var(--soft); content:""; opacity:.65; } .hero-content { position:relative; z-index:1; } .app-icon { width:94px; height:94px; border-radius:23px; object-fit:cover; box-shadow:0 12px 28px var(--shadow); } .eyebrow { margin:26px 0 8px; color:var(--muted); font-size:.78rem; font-weight:800; letter-spacing:.16em; } h1 { margin:0; font-size:clamp(3rem,10vw,6.5rem); line-height:.95; letter-spacing:-.07em; } .tagline { max-width:620px; margin:24px 0 0; color:var(--muted); font-size:clamp(1.05rem,3vw,1.35rem); }
+      .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; } .button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:10px 17px; border:1px solid transparent; border-radius:12px; background:var(--accent); color:var(--button-text); font-size:.92rem; font-weight:750; text-decoration:none; } .button.secondary { border-color:var(--border); background:transparent; color:var(--foreground); }
+      .content { padding:clamp(38px,7vw,68px) clamp(4px,4vw,34px) 0; } .lead { margin:0 0 48px; font-size:clamp(1.16rem,3vw,1.4rem); line-height:1.7; } h2 { margin:0 0 18px; font-size:clamp(1.5rem,4vw,2rem); letter-spacing:-.04em; } .features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; } .features li { padding:22px; border:1px solid var(--border); border-radius:18px; background:var(--surface); } .features strong { display:block; margin-bottom:5px; } .features span { color:var(--muted); font-size:.94rem; } .closing { margin:48px 0 0; padding-top:34px; border-top:1px solid var(--border); color:var(--muted); }
+      footer { display:flex; gap:18px; justify-content:space-between; margin-top:58px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:.88rem; } footer p { margin:0; } footer a { color:var(--foreground); font-weight:700; } a:focus-visible,select:focus-visible { border-radius:8px; outline:3px solid var(--focus); outline-offset:3px; }
+      @media (max-width:640px) { .shell { width:min(100% - 24px,900px); } .topbar { align-items:flex-start; flex-direction:column; } .hero { border-radius:22px; } .features { grid-template-columns:1fr; } footer { align-items:flex-start; flex-direction:column; gap:8px; } }
     </style>
   </head>
   <body>
     <main class="shell">
-      <a class="back" href="../">← 전체 앱</a>
-
-      <header class="hero">
-        <div class="hero-content">
-          <img src="./haru-icon.png" alt="Haru 앱 아이콘" class="app-icon" />
-          <p class="eyebrow">LIFESTYLE FOR IPHONE</p>
-          <h1>Haru</h1>
-          <p class="tagline">감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 남겨보세요.</p>
-          <div class="actions">
-            <a
-              class="button"
-              href="https://apps.apple.com/kr/app/id6778261204"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              App Store에서 보기
-            </a>
-            <a class="button secondary" href="../privacy/haru.html">개인정보 처리방침</a>
-          </div>
-        </div>
-      </header>
-
-      <section class="content">
-        <p class="lead">
-          Haru는 오늘의 기분을 기록하고, 해야 할 일을 정리하고, 진행 중인 계획과 하루의 흐름을
-          한곳에서 돌아볼 수 있도록 만든 앱입니다.
-        </p>
-
-        <h2>주요 기능</h2>
-        <ul class="features">
-          <li><strong>감정 기록</strong><span>오늘의 기분과 짧은 메모를 부담 없이 남깁니다.</span></li>
-          <li><strong>오늘 할 일</strong><span>할 일을 빠르게 추가하고 완료 여부를 확인합니다.</span></li>
-          <li><strong>반복 할 일</strong><span>매일 반복되는 일상을 다시 적는 번거로움을 줄입니다.</span></li>
-          <li><strong>날짜별 기록</strong><span>캘린더에서 내가 남긴 기록과 활동을 돌아봅니다.</span></li>
-          <li><strong>다양한 계획</strong><span>체크리스트, 칸반, 시간표, 쇼핑 목록을 목적에 맞게 관리합니다.</span></li>
-          <li><strong>홈과 위젯</strong><span>자주 보는 정보와 오늘의 흐름을 더 빠르게 확인합니다.</span></li>
-        </ul>
-
-        <p class="closing">
-          Haru는 거창한 목표보다 오늘을 놓치지 않기 위해 만든 앱입니다. 기록과 할 일 관리가
-          부담스럽지 않고 하루를 자연스럽게 돌아볼 수 있는 경험을 지향합니다.
-        </p>
-      </section>
-
-      <footer>
-        <p>© 2026 아크블랙</p>
-        <p>문의: <a href="mailto:arcblack.app@gmail.com">arcblack.app@gmail.com</a></p>
-      </footer>
+      <div class="topbar"><a class="back" id="back" href="../">← 전체 앱</a><select class="language" id="language" aria-label="언어"></select></div>
+      <header class="hero"><div class="hero-content"><img src="../haru-app-icon.png" alt="Haru 앱 아이콘" class="app-icon" /><p class="eyebrow">LIFESTYLE FOR IPHONE</p><h1>Haru</h1><p class="tagline" id="tagline">감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 남겨보세요.</p><div class="actions"><a class="button" href="https://apps.apple.com/kr/app/id6778261204" target="_blank" rel="noopener noreferrer" id="store">App Store에서 보기</a><a class="button secondary" id="privacy" href="../privacy/haru.html">개인정보 처리방침</a></div></div></header>
+      <section class="content"><p class="lead" id="lead">Haru는 오늘의 기분을 기록하고, 해야 할 일을 정리하고, 진행 중인 계획과 하루의 흐름을 한곳에서 돌아볼 수 있도록 만든 앱입니다.</p><h2 id="features-title">주요 기능</h2><ul class="features" id="features"></ul><p class="closing" id="closing">Haru는 거창한 목표보다 오늘을 놓치지 않기 위해 만든 앱입니다. 기록과 할 일 관리가 부담스럽지 않고 하루를 자연스럽게 돌아볼 수 있는 경험을 지향합니다.</p></section>
+      <footer><p id="copyright">© 2026 아크블랙</p><p><span id="contact">문의</span>: <a href="mailto:arcblack.app@gmail.com">arcblack.app@gmail.com</a></p></footer>
     </main>
+    <script>
+      (() => {
+        "use strict";
+        const languages = {
+          ko:{label:"한국어",htmlLang:"ko",title:"Haru | 아크블랙 앱",meta:"감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 기록하는 iPhone 앱 Haru.",tagline:"감정, 할 일, 계획을 한곳에 모아 오늘을 더 선명하게 남겨보세요.",store:"App Store에서 보기",privacy:"개인정보 처리방침",lead:"Haru는 오늘의 기분을 기록하고, 해야 할 일을 정리하고, 진행 중인 계획과 하루의 흐름을 한곳에서 돌아볼 수 있도록 만든 앱입니다.",featuresTitle:"주요 기능",features:[["감정 기록","오늘의 기분과 짧은 메모를 부담 없이 남깁니다."],["오늘 할 일","할 일을 빠르게 추가하고 완료 여부를 확인합니다."],["반복 할 일","매일 반복되는 일상을 다시 적는 번거로움을 줄입니다."],["날짜별 기록","캘린더에서 내가 남긴 기록과 활동을 돌아봅니다."],["다양한 계획","체크리스트, 칸반, 시간표, 쇼핑 목록을 목적에 맞게 관리합니다."],["홈과 위젯","자주 보는 정보와 오늘의 흐름을 더 빠르게 확인합니다."]],closing:"Haru는 거창한 목표보다 오늘을 놓치지 않기 위해 만든 앱입니다. 기록과 할 일 관리가 부담스럽지 않고 하루를 자연스럽게 돌아볼 수 있는 경험을 지향합니다.",back:"← 전체 앱",contact:"문의",language:"언어",alt:"Haru 앱 아이콘"},
+          en:{label:"English",htmlLang:"en",title:"Haru | Arcblack Apps",meta:"Haru is an iPhone app for bringing emotions, tasks, and plans together.",tagline:"Bring your emotions, tasks, and plans together to make today clearer.",store:"View on the App Store",privacy:"Privacy policy",lead:"Haru helps you record how you feel today, organize what needs to be done, and look back on your plans and daily flow in one place.",featuresTitle:"Key features",features:[["Mood journal","Save today’s mood and a short note without pressure."],["Today’s tasks","Add tasks quickly and keep track of what is complete."],["Recurring tasks","Reduce the effort of rewriting everyday routines."],["Daily records","Review your notes and activity from the calendar."],["Flexible plans","Manage checklists, kanban boards, schedules, and shopping lists your way."],["Home and widgets","See frequently used information and today’s flow more quickly."]],closing:"Haru is made to help you keep hold of today rather than chase grand goals. It aims to make recording and task management feel natural and easy to revisit.",back:"← All apps",contact:"Contact",language:"Language",alt:"Haru app icon"},
+          ja:{label:"日本語",htmlLang:"ja",title:"Haru | Arcblack",meta:"気持ち、タスク、予定をひとつにまとめるiPhoneアプリHaruです。",tagline:"気持ち、タスク、予定をひとつにまとめて、今日をより明確に記録しましょう。",store:"App Storeで見る",privacy:"プライバシーポリシー",lead:"Haruは今日の気分を記録し、やることを整理し、進行中の予定と一日の流れをひとつの場所で振り返るためのアプリです。",featuresTitle:"主な機能",features:[["気持ちの記録","今日の気分と短いメモを気軽に残せます。"],["今日のタスク","タスクをすばやく追加し、完了状況を確認できます。"],["繰り返しタスク","毎日の習慣を何度も入力する手間を減らします。"],["日付ごとの記録","カレンダーから残した記録や活動を振り返れます。"],["さまざまな予定","チェックリスト、カンバン、時間割、買い物リストを目的に合わせて管理できます。"],["ホームとウィジェット","よく見る情報と今日の流れをすばやく確認できます。"]],closing:"Haruは大きな目標よりも、今日を大切にするためのアプリです。記録やタスク管理を負担にせず、自然に一日を振り返れる体験を目指しています。",back:"← アプリ一覧",contact:"お問い合わせ",language:"言語",alt:"Haruアプリアイコン"},
+          de:{label:"Deutsch",htmlLang:"de",title:"Haru | Arcblack Apps",meta:"Haru ist eine iPhone-App für Gefühle, Aufgaben und Pläne an einem Ort.",tagline:"Führe Gefühle, Aufgaben und Pläne zusammen und mache den heutigen Tag klarer.",store:"Im App Store ansehen",privacy:"Datenschutzerklärung",lead:"Haru hilft dir, deine heutige Stimmung festzuhalten, Aufgaben zu ordnen und Pläne sowie den Tagesverlauf an einem Ort zu betrachten.",featuresTitle:"Wichtige Funktionen",features:[["Stimmungstagebuch","Halte deine Stimmung und eine kurze Notiz ohne Aufwand fest."],["Heutige Aufgaben","Füge Aufgaben schnell hinzu und behalte den Erledigungsstand im Blick."],["Wiederkehrende Aufgaben","Spare dir das erneute Eingeben täglicher Routinen."],["Tagesaufzeichnungen","Sieh dir deine Notizen und Aktivitäten im Kalender an."],["Flexible Planung","Verwalte Checklisten, Kanban, Zeitpläne und Einkaufslisten passend zu deinem Zweck."],["Home und Widgets","Rufe häufig benötigte Informationen und den Tagesverlauf schneller auf."]],closing:"Haru hilft dir, den heutigen Tag festzuhalten, statt großen Zielen hinterherzulaufen. Aufzeichnen und Aufgaben verwalten soll sich leicht und natürlich anfühlen.",back:"← Alle Apps",contact:"Kontakt",language:"Sprache",alt:"Haru-App-Symbol"},
+          fr:{label:"Français",htmlLang:"fr",title:"Haru | Arcblack",meta:"Haru est une app iPhone qui réunit émotions, tâches et projets.",tagline:"Réunissez vos émotions, vos tâches et vos projets pour mieux vivre votre journée.",store:"Voir sur l’App Store",privacy:"Politique de confidentialité",lead:"Haru vous aide à noter votre humeur, organiser ce qui doit être fait et revoir vos projets ainsi que le fil de la journée au même endroit.",featuresTitle:"Fonctionnalités",features:[["Journal d’humeur","Notez simplement votre humeur et un court mémo."],["Tâches du jour","Ajoutez rapidement des tâches et suivez leur avancement."],["Tâches récurrentes","Évitez de ressaisir les habitudes du quotidien."],["Historique par date","Retrouvez vos notes et activités dans le calendrier."],["Projets variés","Gérez listes, tableaux kanban, emplois du temps et listes de courses."],["Accueil et widgets","Consultez plus vite les informations fréquentes et le fil du jour."]],closing:"Haru vous aide à ne pas perdre le fil d’aujourd’hui plutôt qu’à poursuivre de grands objectifs. L’app privilégie une expérience naturelle pour noter et revoir sa journée.",back:"← Toutes les apps",contact:"Contact",language:"Langue",alt:"Icône de l’app Haru"},
+          es:{label:"Español",htmlLang:"es",title:"Haru | Arcblack",meta:"Haru es una app para iPhone que reúne emociones, tareas y planes.",tagline:"Reúne tus emociones, tareas y planes para ver el día con más claridad.",store:"Ver en el App Store",privacy:"Política de privacidad",lead:"Haru te ayuda a registrar cómo te sientes, organizar lo que tienes que hacer y revisar tus planes y el ritmo del día en un solo lugar.",featuresTitle:"Funciones principales",features:[["Diario emocional","Guarda tu estado de ánimo y una nota breve sin esfuerzo."],["Tareas de hoy","Añade tareas rápidamente y comprueba lo que has completado."],["Tareas repetidas","Reduce la molestia de volver a escribir las rutinas diarias."],["Registros por fecha","Revisa tus notas y actividades desde el calendario."],["Planes flexibles","Gestiona listas, tableros kanban, horarios y listas de compras."],["Inicio y widgets","Consulta más rápido la información habitual y el ritmo del día."]],closing:"Haru está pensado para no perder de vista el día de hoy, en lugar de perseguir grandes objetivos. Registrar y organizar tareas debe sentirse natural y sencillo.",back:"← Todas las apps",contact:"Contacto",language:"Idioma",alt:"Icono de la app Haru"},
+          it:{label:"Italiano",htmlLang:"it",title:"Haru | Arcblack",meta:"Haru è un’app per iPhone che riunisce emozioni, attività e piani.",tagline:"Riunisci emozioni, attività e piani per rendere più chiara la giornata.",store:"Vedi sull’App Store",privacy:"Informativa sulla privacy",lead:"Haru ti aiuta a registrare come ti senti oggi, organizzare ciò che devi fare e rivedere piani e andamento della giornata in un unico posto.",featuresTitle:"Funzioni principali",features:[["Diario dell’umore","Salva l’umore di oggi e una breve nota senza impegno."],["Attività di oggi","Aggiungi rapidamente le attività e controlla cosa è stato completato."],["Attività ricorrenti","Riduci la fatica di riscrivere le routine quotidiane."],["Registri per data","Rivedi note e attività dal calendario."],["Piani flessibili","Gestisci checklist, kanban, programmi e liste della spesa."],["Home e widget","Controlla più rapidamente le informazioni frequenti e l’andamento di oggi."]],closing:"Haru nasce per aiutarti a non perdere l’oggi, più che per inseguire grandi obiettivi. Registrare e gestire le attività deve essere naturale e facile da rivedere.",back:"← Tutte le app",contact:"Contatti",language:"Lingua",alt:"Icona dell’app Haru"},
+          tr:{label:"Türkçe",htmlLang:"tr",title:"Haru | Arcblack",meta:"Haru, duyguları, görevleri ve planları bir araya getiren iPhone uygulamasıdır.",tagline:"Duygularınızı, görevlerinizi ve planlarınızı bir araya getirerek bugünü daha net yaşayın.",store:"App Store’da gör",privacy:"Gizlilik politikası",lead:"Haru, bugünkü ruh halinizi kaydetmenize, yapmanız gerekenleri düzenlemenize ve planlarınızı günün akışıyla birlikte tek yerde gözden geçirmenize yardımcı olur.",featuresTitle:"Öne çıkan özellikler",features:[["Duygu günlüğü","Bugünkü ruh halinizi ve kısa bir notu zahmetsizce kaydedin."],["Bugünün görevleri","Görevleri hızlıca ekleyin ve tamamlanma durumunu takip edin."],["Tekrarlanan görevler","Her gün tekrarlanan rutinleri yeniden yazma zahmetini azaltın."],["Tarihe göre kayıtlar","Takvimden notlarınızı ve etkinliklerinizi gözden geçirin."],["Esnek planlar","Kontrol listelerini, kanban panolarını, programları ve alışveriş listelerini yönetin."],["Ana ekran ve araç takımları","Sık kullandığınız bilgileri ve bugünün akışını daha hızlı görün."]],closing:"Haru, büyük hedeflerin peşinden koşmaktan çok bugünü kaçırmamanız için tasarlanmıştır. Kayıt tutmak ve görevleri yönetmek doğal ve kolay olmalıdır.",back:"← Tüm uygulamalar",contact:"İletişim",language:"Dil",alt:"Haru uygulama simgesi"}
+        };
+        const select=document.getElementById("language"); Object.entries(languages).forEach(([key,value])=>{ const option=document.createElement("option"); option.value=key; option.textContent=value.label; select.append(option); });
+        const render=(key)=>{ const language=languages[key]||languages.ko; document.documentElement.lang=language.htmlLang; document.title=language.title; document.getElementById("meta-description").content=language.meta; document.getElementById("back").textContent=language.back; document.getElementById("language").setAttribute("aria-label",language.language); document.getElementById("tagline").textContent=language.tagline; document.getElementById("store").textContent=language.store; document.getElementById("privacy").textContent=language.privacy; document.getElementById("lead").textContent=language.lead; document.getElementById("features-title").textContent=language.featuresTitle; document.getElementById("features").replaceChildren(...language.features.map(([title,description])=>{ const item=document.createElement("li"); const strong=document.createElement("strong"); strong.textContent=title; const span=document.createElement("span"); span.textContent=description; item.append(strong,span); return item; })); document.getElementById("closing").textContent=language.closing; document.getElementById("contact").textContent=language.contact; document.querySelector(".app-icon").alt=language.alt; localStorage.setItem("haru-home-language",key); select.value=key; };
+        const query=new URLSearchParams(location.search).get("lang")?.toLowerCase(); const saved=localStorage.getItem("haru-home-language"); const browser=navigator.language?.slice(0,2).toLowerCase(); const initial=languages[query]?query:languages[saved]?saved:languages[browser]?browser:"ko"; select.addEventListener("change",()=>render(select.value)); render(initial);
+      })();
+    </script>
   </body>
 </html>
