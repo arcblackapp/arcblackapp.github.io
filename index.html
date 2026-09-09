@@ -126,3 +126,15 @@
           else { const icon = document.createElement("img"); icon.className = "app-icon"; icon.src = `./home/${appLinks[index][2]}`; icon.alt = app.alt; top.append(icon); }
           const heading = document.createElement("div"); const label = document.createElement("p"); label.className = "app-label"; label.textContent = app.label; const name = document.createElement("h2"); name.textContent = app.name; heading.append(label, name); top.append(heading); article.append(top);
           const description = document.createElement("p"); description.className = "description"; description.textContent = app.description; article.append(description);
+          const features = document.createElement("ul"); features.className = "features"; features.setAttribute("aria-label", `${app.name} features`); app.features.forEach(feature => { const item = document.createElement("li"); item.textContent = feature; features.append(item); }); article.append(features);
+          const actions = document.createElement("div"); actions.className = "actions"; const detail = document.createElement("a"); detail.className = "button"; detail.href = appLinks[index][0]; detail.textContent = app.detail; const privacy = document.createElement("a"); privacy.className = "button secondary"; privacy.href = appLinks[index][1]; privacy.textContent = app.privacy; actions.append(detail, privacy); article.append(actions); return article;
+        }));
+        localStorage.setItem("arcblack-support-language", languageKey);
+      }
+
+      const saved = localStorage.getItem("arcblack-support-language");
+      const initial = saved && languages[saved] ? saved : (languages[navigator.language?.slice(0,2)] ? navigator.language.slice(0,2) : "ko");
+      select.value = initial; select.addEventListener("change", () => render(select.value)); render(initial);
+    </script>
+  </body>
+</html>
