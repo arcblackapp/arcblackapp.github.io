@@ -4,321 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f4f0" />
-    <meta
-      name="description"
-      content="스도쿠를 풀고 고양이를 구조하는 퍼즐 게임, 냥이 구조대: 스도쿠."
-    />
-    <title>냥이 구조대: 스도쿠 | 아크블랙 앱</title>
+    <meta id="meta-description" name="description" content="스도쿠를 풀고 고양이를 구조하는 퍼즐 게임, 냥이 구조대: 스도쿠." />
+    <title id="page-title">냥이 구조대: 스도쿠 | 아크블랙 앱</title>
     <style>
-      :root {
-        color-scheme: light dark;
-        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-        font-synthesis: none;
-        --background: #f4f4f0;
-        --surface: #ffffff;
-        --foreground: #18181b;
-        --muted: #5f5f68;
-        --border: #d8d8d2;
-        --accent: #202024;
-        --button-text: #ffffff;
-        --soft: #c8d8cb;
-        --shadow: rgb(24 24 27 / 8%);
-        --focus: #71717a;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --background: #18181b;
-          --surface: #27272a;
-          --foreground: #fafafa;
-          --muted: #d4d4d8;
-          --border: #52525b;
-          --accent: #f4f4f5;
-          --button-text: #18181b;
-          --soft: #405b48;
-          --shadow: rgb(0 0 0 / 22%);
-          --focus: #a1a1aa;
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        background: var(--background);
-      }
-
-      body {
-        min-width: 320px;
-        margin: 0;
-        color: var(--foreground);
-        background: var(--background);
-        font-size: 16px;
-        line-height: 1.75;
-        word-break: keep-all;
-        overflow-wrap: anywhere;
-      }
-
-      .shell {
-        width: min(900px, calc(100% - 40px));
-        margin: 0 auto;
-        padding: 28px 0 48px;
-      }
-
-      .back {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-weight: 750;
-        text-decoration: none;
-      }
-
-      .hero {
-        position: relative;
-        overflow: hidden;
-        margin-top: 18px;
-        padding: clamp(30px, 7vw, 68px);
-        border: 1px solid var(--border);
-        border-radius: 30px;
-        background: var(--surface);
-        box-shadow: 0 18px 50px var(--shadow);
-      }
-
-      .hero::after {
-        position: absolute;
-        top: -130px;
-        right: -100px;
-        width: 360px;
-        height: 360px;
-        border-radius: 50%;
-        background: var(--soft);
-        content: "";
-        opacity: 0.68;
-      }
-
-      .hero-content {
-        position: relative;
-        z-index: 1;
-      }
-
-      .sudoku-icon {
-        display: grid;
-        width: 94px;
-        height: 94px;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
-        padding: 16px;
-        border-radius: 23px;
-        background: var(--soft);
-        box-shadow: 0 12px 28px var(--shadow);
-      }
-
-      .sudoku-icon span {
-        border-radius: 2px;
-        background: var(--foreground);
-        opacity: 0.84;
-      }
-
-      .eyebrow {
-        margin: 26px 0 8px;
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-      }
-
-      h1 {
-        max-width: 680px;
-        margin: 0;
-        font-size: clamp(2.7rem, 9vw, 5.8rem);
-        line-height: 1;
-        letter-spacing: -0.07em;
-      }
-
-      .tagline {
-        max-width: 620px;
-        margin: 24px 0 0;
-        color: var(--muted);
-        font-size: clamp(1.05rem, 3vw, 1.35rem);
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 30px;
-      }
-
-      .button,
-      .status {
-        display: inline-flex;
-        min-height: 46px;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 17px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        font-size: 0.92rem;
-        font-weight: 750;
-      }
-
-      .button {
-        color: var(--foreground);
-        text-decoration: none;
-      }
-
-      .status {
-        border-color: transparent;
-        background: var(--accent);
-        color: var(--button-text);
-      }
-
-      .content {
-        padding: clamp(38px, 7vw, 68px) clamp(4px, 4vw, 34px) 0;
-      }
-
-      .lead {
-        margin: 0 0 48px;
-        font-size: clamp(1.16rem, 3vw, 1.4rem);
-        line-height: 1.7;
-      }
-
-      h2 {
-        margin: 0 0 18px;
-        font-size: clamp(1.5rem, 4vw, 2rem);
-        letter-spacing: -0.04em;
-      }
-
-      .features {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .features li {
-        padding: 22px;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: var(--surface);
-      }
-
-      .features strong {
-        display: block;
-        margin-bottom: 5px;
-      }
-
-      .features span {
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .closing {
-        margin: 48px 0 0;
-        padding-top: 34px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-      }
-
-      footer {
-        display: flex;
-        gap: 18px;
-        justify-content: space-between;
-        margin-top: 58px;
-        padding-top: 24px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      footer p {
-        margin: 0;
-      }
-
-      footer a {
-        color: var(--foreground);
-        font-weight: 700;
-      }
-
-      a:focus-visible {
-        border-radius: 8px;
-        outline: 3px solid var(--focus);
-        outline-offset: 3px;
-      }
-
-      @media (max-width: 640px) {
-        .shell {
-          width: min(100% - 24px, 900px);
-        }
-
-        .hero {
-          border-radius: 22px;
-        }
-
-        .features {
-          grid-template-columns: 1fr;
-        }
-
-        footer {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 8px;
-        }
-      }
+      :root { color-scheme: light dark; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif; font-synthesis:none; --background:#f4f4f0; --surface:#fff; --foreground:#18181b; --muted:#5f5f68; --border:#d8d8d2; --accent:#202024; --button-text:#fff; --soft:#c8d8cb; --shadow:rgb(24 24 27 / 8%); --focus:#71717a; }
+      @media (prefers-color-scheme:dark) { :root { --background:#18181b; --surface:#27272a; --foreground:#fafafa; --muted:#d4d4d8; --border:#52525b; --accent:#f4f4f5; --button-text:#18181b; --soft:#405b48; --shadow:rgb(0 0 0 / 22%); --focus:#a1a1aa; } }
+      * { box-sizing:border-box; } html { background:var(--background); } body { min-width:320px; margin:0; color:var(--foreground); background:var(--background); font-size:16px; line-height:1.75; word-break:keep-all; overflow-wrap:anywhere; }
+      .shell { width:min(900px,calc(100% - 40px)); margin:0 auto; padding:28px 0 48px; } .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; } .back { display:inline-flex; min-height:44px; align-items:center; color:var(--muted); font-size:.9rem; font-weight:750; text-decoration:none; }
+      .language { min-height:44px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; color:var(--foreground); background:var(--surface); font:inherit; }
+      .hero { position:relative; overflow:hidden; margin-top:18px; padding:clamp(30px,7vw,68px); border:1px solid var(--border); border-radius:30px; background:var(--surface); box-shadow:0 18px 50px var(--shadow); } .hero::after { position:absolute; top:-130px; right:-100px; width:360px; height:360px; border-radius:50%; background:var(--soft); content:""; opacity:.68; } .hero-content { position:relative; z-index:1; }
+      .sudoku-icon { display:grid; width:94px; height:94px; grid-template-columns:repeat(3,1fr); gap:4px; padding:16px; border-radius:23px; background:var(--soft); box-shadow:0 12px 28px var(--shadow); } .sudoku-icon span { border-radius:2px; background:var(--foreground); opacity:.84; }
+      .eyebrow { margin:26px 0 8px; color:var(--muted); font-size:.78rem; font-weight:800; letter-spacing:.16em; } h1 { max-width:680px; margin:0; font-size:clamp(2.7rem,9vw,5.8rem); line-height:1; letter-spacing:-.07em; } .tagline { max-width:620px; margin:24px 0 0; color:var(--muted); font-size:clamp(1.05rem,3vw,1.35rem); }
+      .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; } .button,.status { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:10px 17px; border:1px solid var(--border); border-radius:12px; font-size:.92rem; font-weight:750; } .button { color:var(--foreground); text-decoration:none; } .status { border-color:transparent; background:var(--accent); color:var(--button-text); }
+      .content { padding:clamp(38px,7vw,68px) clamp(4px,4vw,34px) 0; } .lead { margin:0 0 48px; font-size:clamp(1.16rem,3vw,1.4rem); line-height:1.7; } h2 { margin:0 0 18px; font-size:clamp(1.5rem,4vw,2rem); letter-spacing:-.04em; } .features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; } .features li { padding:22px; border:1px solid var(--border); border-radius:18px; background:var(--surface); } .features strong { display:block; margin-bottom:5px; } .features span { color:var(--muted); font-size:.94rem; } .closing { margin:48px 0 0; padding-top:34px; border-top:1px solid var(--border); color:var(--muted); }
+      footer { display:flex; gap:18px; justify-content:space-between; margin-top:58px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:.88rem; } footer p { margin:0; } footer a { color:var(--foreground); font-weight:700; } a:focus-visible,select:focus-visible { border-radius:8px; outline:3px solid var(--focus); outline-offset:3px; }
+      @media (max-width:640px) { .shell { width:min(100% - 24px,900px); } .topbar { align-items:flex-start; flex-direction:column; } .hero { border-radius:22px; } .features { grid-template-columns:1fr; } footer { align-items:flex-start; flex-direction:column; gap:8px; } }
     </style>
   </head>
   <body>
     <main class="shell">
-      <a class="back" href="../">← 전체 앱</a>
-
-      <header class="hero">
-        <div class="hero-content">
-          <div class="sudoku-icon" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-          </div>
-          <p class="eyebrow">PUZZLE GAME</p>
-          <h1>냥이 구조대:<br />스도쿠</h1>
-          <p class="tagline">스도쿠를 풀고 고양이를 구조하며 매일 새로운 도전을 이어가세요.</p>
-          <div class="actions">
-            <span class="status">출시 준비 중</span>
-            <a class="button" href="../privacy/gamesudoku.html">개인정보 처리방침</a>
-          </div>
-        </div>
-      </header>
-
-      <section class="content">
-        <p class="lead">
-          냥이 구조대: 스도쿠는 논리 퍼즐의 성취감과 고양이를 한 마리씩 구조하는 수집의 즐거움을
-          함께 담은 게임입니다.
-        </p>
-
-        <h2>주요 기능</h2>
-        <ul class="features">
-          <li><strong>검증된 3단계 난이도</strong><span>초급, 중급, 고급 기준에 맞춰 사전 검증된 퍼즐을 제공합니다.</span></li>
-          <li><strong>풍부한 퍼즐</strong><span>난이도별 300개, 총 900개의 퍼즐을 준비했습니다.</span></li>
-          <li><strong>일일 퍼즐</strong><span>매일 새로운 퍼즐에 도전하고 연속 플레이 보상을 받습니다.</span></li>
-          <li><strong>고양이 구조</strong><span>퍼즐 점수를 모아 새로운 고양이와 구조 이야기를 만납니다.</span></li>
-          <li><strong>편리한 풀이 도구</strong><span>메모, 실행 취소, 오답 검사와 단계별 힌트를 지원합니다.</span></li>
-          <li><strong>진행 저장</strong><span>플레이 진행과 기록을 기기에 저장하고 이어서 플레이합니다.</span></li>
-        </ul>
-
-        <p class="closing">
-          짧게 한 판을 즐기거나 매일 연속 기록에 도전할 수 있습니다. 첫 퍼즐을 완료하면 첫 번째
-          고양이를 바로 구조할 수 있도록 보상 흐름을 구성했습니다.
-        </p>
-      </section>
-
-      <footer>
-        <p>© 2026 아크블랙</p>
-        <p>문의: <a href="mailto:arcblack.app@gmail.com">arcblack.app@gmail.com</a></p>
-      </footer>
+      <div class="topbar"><a class="back" id="back" href="../">← 전체 앱</a><select class="language" id="language" aria-label="언어"></select></div>
+      <header class="hero"><div class="hero-content"><div class="sudoku-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p class="eyebrow">PUZZLE GAME</p><h1 id="name">냥이 구조대:<br />스도쿠</h1><p class="tagline" id="tagline">스도쿠를 풀고 고양이를 구조하며 매일 새로운 도전을 이어가세요.</p><div class="actions"><span class="status" id="status">출시 준비 중</span><a class="button" id="privacy" href="../privacy/gamesudoku.html">개인정보 처리방침</a></div></div></header>
+      <section class="content"><p class="lead" id="lead">냥이 구조대: 스도쿠는 논리 퍼즐의 성취감과 고양이를 한 마리씩 구조하는 수집의 즐거움을 함께 담은 게임입니다.</p><h2 id="features-title">주요 기능</h2><ul class="features" id="features"></ul><p class="closing" id="closing">짧게 한 판을 즐기거나 매일 연속 기록에 도전할 수 있습니다. 첫 퍼즐을 완료하면 첫 번째 고양이를 바로 구조할 수 있도록 보상 흐름을 구성했습니다.</p></section>
+      <footer><p id="copyright">© 2026 아크블랙</p><p><span id="contact">문의</span>: <a href="mailto:arcblack.app@gmail.com">arcblack.app@gmail.com</a></p></footer>
     </main>
+    <script>
+      (() => {
+        "use strict";
+        const languages = {
+          ko:{label:"한국어",htmlLang:"ko",title:"냥이 구조대: 스도쿠 | 아크블랙 앱",meta:"스도쿠를 풀고 고양이를 구조하는 퍼즐 게임, 냥이 구조대: 스도쿠.",name:"냥이 구조대:<br>스도쿠",tagline:"스도쿠를 풀고 고양이를 구조하며 매일 새로운 도전을 이어가세요.",status:"출시 준비 중",privacy:"개인정보 처리방침",lead:"냥이 구조대: 스도쿠는 논리 퍼즐의 성취감과 고양이를 한 마리씩 구조하는 수집의 즐거움을 함께 담은 게임입니다.",featuresTitle:"주요 기능",features:[["검증된 3단계 난이도","초급, 중급, 고급 기준에 맞춰 사전 검증된 퍼즐을 제공합니다."],["풍부한 퍼즐","난이도별 300개, 총 900개의 퍼즐을 준비했습니다."],["일일 퍼즐","매일 새로운 퍼즐에 도전하고 연속 플레이 보상을 받습니다."],["고양이 구조","퍼즐 점수를 모아 새로운 고양이와 구조 이야기를 만납니다."],["편리한 풀이 도구","메모, 실행 취소, 오답 검사와 단계별 힌트를 지원합니다."],["진행 저장","플레이 진행과 기록을 기기에 저장하고 이어서 플레이합니다."]],closing:"짧게 한 판을 즐기거나 매일 연속 기록에 도전할 수 있습니다. 첫 퍼즐을 완료하면 첫 번째 고양이를 바로 구조할 수 있도록 보상 흐름을 구성했습니다.",back:"← 전체 앱",contact:"문의",language:"언어"},
+          en:{label:"English",htmlLang:"en",title:"Cat Rescue: Sudoku | Arcblack Apps",meta:"A puzzle game where you solve Sudoku and rescue cats.",name:"Cat Rescue:<br>Sudoku",tagline:"Solve Sudoku, rescue cats, and keep a new daily challenge going.",status:"Coming soon",privacy:"Privacy policy",lead:"Cat Rescue: Sudoku combines the satisfaction of logic puzzles with the joy of collecting cats one rescue at a time.",featuresTitle:"Key features",features:[["Three tested difficulties","Pre-validated puzzles for beginner, intermediate, and advanced players."],["Plenty of puzzles","300 puzzles per difficulty, 900 puzzles in total."],["Daily puzzles","Take on a new puzzle every day and earn streak rewards."],["Cat rescue","Use puzzle scores to meet new cats and discover rescue stories."],["Helpful solving tools","Notes, undo, mistake checks, and step-by-step hints."],["Saved progress","Your progress and records are saved on the device for the next session."]],closing:"Enjoy a quick puzzle or build a daily streak. Complete your first puzzle to rescue your first cat and begin the reward journey.",back:"← All apps",contact:"Contact",language:"Language"},
+          ja:{label:"日本語",htmlLang:"ja",title:"にゃんこレスキュー：数独 | Arcblack",meta:"数独を解いて猫を救助するパズルゲームです。",name:"にゃんこレスキュー：<br>数独",tagline:"数独を解いて猫を救助し、毎日の新しい挑戦を続けましょう。",status:"近日公開",privacy:"プライバシーポリシー",lead:"論理パズルの達成感と、猫を一匹ずつ救助して集める楽しさを組み合わせたゲームです。",featuresTitle:"主な機能",features:[["3段階の難易度","初級・中級・上級向けに検証されたパズルを収録しています。"],["豊富なパズル","各難易度300問、合計900問を用意しています。"],["デイリーパズル","毎日新しいパズルに挑戦し、連続プレイ報酬を獲得できます。"],["猫の救助","パズルのスコアで新しい猫と救助ストーリーに出会えます。"],["便利な解答ツール","メモ、取り消し、ミスチェック、段階的なヒントに対応しています。"],["進行状況の保存","プレイの進行状況と記録を端末に保存して続きから遊べます。"]],closing:"短い一局を楽しむことも、毎日の連続記録に挑戦することもできます。最初のパズルをクリアすると、最初の猫を救助できます。",back:"← アプリ一覧",contact:"お問い合わせ",language:"言語"},
+          de:{label:"Deutsch",htmlLang:"de",title:"Katzenrettung: Sudoku | Arcblack Apps",meta:"Ein Puzzlespiel, in dem du Sudoku löst und Katzen rettest.",name:"Katzenrettung:<br>Sudoku",tagline:"Löse Sudoku, rette Katzen und stelle dich jeden Tag einer neuen Herausforderung.",status:"Demnächst verfügbar",privacy:"Datenschutzerklärung",lead:"Katzenrettung: Sudoku verbindet den Erfolg von Logikrätseln mit der Freude, eine Katze nach der anderen zu retten und zu sammeln.",featuresTitle:"Wichtige Funktionen",features:[["Drei geprüfte Schwierigkeitsgrade","Geprüfte Rätsel für Anfänger, Fortgeschrittene und Profis."],["Viele Rätsel","300 Rätsel pro Schwierigkeitsgrad, insgesamt 900 Rätsel."],["Tagesrätsel","Jeden Tag ein neues Rätsel mit Belohnungen für Serien."],["Katzenrettung","Mit Rätselpunkten lernst du neue Katzen und Rettungsgeschichten kennen."],["Praktische Werkzeuge","Notizen, Rückgängig, Fehlerprüfung und schrittweise Hinweise."],["Gespeicherter Fortschritt","Fortschritt und Rekorde werden auf dem Gerät gespeichert."]],closing:"Spiele eine kurze Runde oder baue eine tägliche Serie auf. Löse dein erstes Rätsel, um deine erste Katze zu retten.",back:"← Alle Apps",contact:"Kontakt",language:"Sprache"},
+          fr:{label:"Français",htmlLang:"fr",title:"Sauvetage félin : Sudoku | Arcblack",meta:"Un jeu de réflexion où vous résolvez des sudokus et sauvez des chats.",name:"Sauvetage félin :<br>Sudoku",tagline:"Résolvez des sudokus, sauvez des chats et relevez un nouveau défi chaque jour.",status:"Bientôt disponible",privacy:"Politique de confidentialité",lead:"Sauvetage félin : Sudoku associe la satisfaction des puzzles logiques au plaisir de collectionner des chats, un sauvetage à la fois.",featuresTitle:"Fonctionnalités",features:[["3 niveaux vérifiés","Des puzzles validés pour les niveaux débutant, intermédiaire et avancé."],["De nombreux puzzles","300 puzzles par niveau, soit 900 puzzles au total."],["Puzzles quotidiens","Un nouveau puzzle chaque jour et des récompenses de série."],["Sauvetage de chats","Utilisez vos scores pour rencontrer de nouveaux chats et leurs histoires."],["Outils pratiques","Notes, annulation, vérification des erreurs et indices progressifs."],["Progression sauvegardée","Votre progression et vos records sont sauvegardés sur l’appareil."]],closing:"Jouez une partie rapide ou construisez une série quotidienne. Terminez votre premier puzzle pour sauver votre premier chat.",back:"← Toutes les apps",contact:"Contact",language:"Langue"},
+          es:{label:"Español",htmlLang:"es",title:"Rescate felino: Sudoku | Arcblack",meta:"Un juego de puzles en el que resuelves sudokus y rescatas gatos.",name:"Rescate felino:<br>Sudoku",tagline:"Resuelve sudokus, rescata gatos y disfruta de un nuevo reto cada día.",status:"Próximamente",privacy:"Política de privacidad",lead:"Rescate felino: Sudoku combina la satisfacción de los puzles lógicos con la diversión de coleccionar gatos, uno por uno.",featuresTitle:"Funciones principales",features:[["3 dificultades verificadas","Puzles validados para niveles principiante, intermedio y avanzado."],["Muchos puzles","300 puzles por dificultad, 900 en total."],["Puzles diarios","Un nuevo puzle cada día y recompensas por racha."],["Rescate de gatos","Usa tus puntos para conocer nuevos gatos y sus historias de rescate."],["Herramientas útiles","Notas, deshacer, comprobación de errores y pistas paso a paso."],["Progreso guardado","El progreso y los récords se guardan en el dispositivo."]],closing:"Disfruta de una partida rápida o crea una racha diaria. Completa tu primer puzle para rescatar a tu primer gato.",back:"← Todas las apps",contact:"Contacto",language:"Idioma"},
+          it:{label:"Italiano",htmlLang:"it",title:"Salvataggio gatti: Sudoku | Arcblack",meta:"Un gioco di puzzle in cui risolvi sudoku e salvi gatti.",name:"Salvataggio gatti:<br>Sudoku",tagline:"Risolvi i sudoku, salva i gatti e affronta ogni giorno una nuova sfida.",status:"In arrivo",privacy:"Informativa sulla privacy",lead:"Salvataggio gatti: Sudoku unisce la soddisfazione dei puzzle logici al piacere di raccogliere gatti, un salvataggio alla volta.",featuresTitle:"Funzioni principali",features:[["3 difficoltà verificate","Puzzle verificati per principianti, intermedi ed esperti."],["Tanti puzzle","300 puzzle per difficoltà, 900 puzzle in totale."],["Puzzle giornalieri","Una nuova sfida ogni giorno e ricompense per le serie."],["Salvataggio gatti","Usa i punteggi per incontrare nuovi gatti e storie di salvataggio."],["Strumenti utili","Note, annulla, controllo degli errori e suggerimenti graduali."],["Progressi salvati","Progressi e record vengono salvati sul dispositivo."]],closing:"Goditi una partita veloce o costruisci una serie giornaliera. Completa il primo puzzle per salvare il tuo primo gatto.",back:"← Tutte le app",contact:"Contatti",language:"Lingua"},
+          tr:{label:"Türkçe",htmlLang:"tr",title:"Kedi Kurtarma: Sudoku | Arcblack",meta:"Sudoku çözüp kedileri kurtardığınız bir bulmaca oyunu.",name:"Kedi Kurtarma:<br>Sudoku",tagline:"Sudoku çözün, kedileri kurtarın ve her gün yeni bir mücadeleye devam edin.",status:"Yakında",privacy:"Gizlilik politikası",lead:"Kedi Kurtarma: Sudoku, mantık bulmacalarının başarısını kedileri birer birer kurtarıp toplamanın keyfiyle birleştirir.",featuresTitle:"Öne çıkan özellikler",features:[["3 doğrulanmış zorluk seviyesi","Başlangıç, orta ve ileri seviyeler için doğrulanmış bulmacalar."],["Bolca bulmaca","Her zorluk seviyesi için 300, toplamda 900 bulmaca."],["Günlük bulmacalar","Her gün yeni bir bulmaca ve seri ödülleri."],["Kedi kurtarma","Puanlarınızla yeni kediler ve kurtarma hikâyeleri keşfedin."],["Yardımcı çözüm araçları","Notlar, geri alma, hata kontrolü ve adım adım ipuçları."],["Kayıtlı ilerleme","İlerlemeniz ve rekorlarınız cihazda saklanır."]],closing:"Kısa bir oyun oynayın veya günlük serinizi oluşturun. İlk bulmacanızı tamamlayarak ilk kedinizi kurtarın.",back:"← Tüm uygulamalar",contact:"İletişim",language:"Dil"}
+        };
+        const select=document.getElementById("language"); Object.entries(languages).forEach(([key,value])=>{ const option=document.createElement("option"); option.value=key; option.textContent=value.label; select.append(option); });
+        const render=(key)=>{ const language=languages[key]||languages.ko; document.documentElement.lang=language.htmlLang; document.title=language.title; document.getElementById("meta-description").content=language.meta; document.getElementById("back").textContent=language.back; document.getElementById("language").setAttribute("aria-label",language.language); document.getElementById("name").innerHTML=language.name; document.getElementById("tagline").textContent=language.tagline; document.getElementById("status").textContent=language.status; document.getElementById("privacy").textContent=language.privacy; document.getElementById("lead").textContent=language.lead; document.getElementById("features-title").textContent=language.featuresTitle; document.getElementById("features").replaceChildren(...language.features.map(([title,description])=>{ const item=document.createElement("li"); const strong=document.createElement("strong"); strong.textContent=title; const span=document.createElement("span"); span.textContent=description; item.append(strong,span); return item; })); document.getElementById("closing").textContent=language.closing; document.getElementById("contact").textContent=language.contact; localStorage.setItem("gamesudoku-home-language",key); select.value=key; };
+        const query=new URLSearchParams(location.search).get("lang")?.toLowerCase(); const saved=localStorage.getItem("gamesudoku-home-language"); const browser=navigator.language?.slice(0,2).toLowerCase(); const initial=languages[query]?query:languages[saved]?saved:languages[browser]?browser:"ko"; select.addEventListener("change",()=>render(select.value)); render(initial);
+      })();
+    </script>
   </body>
 </html>
